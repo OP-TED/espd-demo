@@ -27,7 +27,7 @@ test.describe('Export → import → resume', () => {
   });
 
   test('a saved JSON draft re-imports and resumes with its data (lossless)', async ({ page }) => {
-    await startWizardAs(page, 'contracting-authority');
+    await startWizardAs(page, 'contracting-authority', '?draft'); // "Save draft" is behind the draft flag
     await goToPart(page, 'I');
     await fillField(page, 'partI.contractingAuthority.officialName', 'Round-Trip Authority');
     await selectField(page, 'partI.contractingAuthority.country', 'BEL');

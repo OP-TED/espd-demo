@@ -143,6 +143,10 @@ localStorage. Append `?resume` (or `?resume=true`) to the URL to switch it on fo
 that page load, e.g. http://localhost:3000/?resume. `?resume=false` forces it off.
 With the flag off, the saved session is kept but not offered on the home page.
 
+The **draft** flag works the same way (`?draft`, off by default). It controls the
+"Save draft" button on the last wizard step, which downloads the JSON draft file.
+Importing a JSON draft stays available either way.
+
 ## Project Structure
 
 ```

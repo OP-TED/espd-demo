@@ -17,7 +17,7 @@ import { startWizardAs, goToPart, visibleStepKeys, fillField, selectField, next 
 
 test.describe('Contracting Authority — full ESPD Request flow', () => {
   test('fills Part I, walks all visible parts, downloads the instance document', async ({ page }) => {
-    await startWizardAs(page, 'contracting-authority');
+    await startWizardAs(page, 'contracting-authority', '?draft'); // "Save draft" is behind the draft flag
 
     // The CA sees parts I, III, IV, V, VI (not II) — the role's visibleParts.
     expect(await visibleStepKeys(page)).toEqual(['I', 'III', 'IV', 'V', 'VI']);

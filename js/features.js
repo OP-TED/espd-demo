@@ -11,9 +11,9 @@
  *      (see js/runtime-config.js, overwritten by the `build:pages` script)
  *   3. Falls back to a hardcoded default (all server-dependent features ON)
  *
- * The `resume` flag is independent of serverless mode. It is OFF by default and
- * is switched on per page load with ?resume (or ?resume=true|1); ?resume=false
- * forces it off.
+ * The `resume` and `draft` flags are independent of serverless mode. They are OFF
+ * by default and are switched on per page load with ?resume / ?draft (or =true|1);
+ * ?resume=false and ?draft=false force them off.
  *
  * Usage:
  *   import { features } from './features.js';
@@ -25,6 +25,7 @@
  * @property {boolean} tedLookup  - TED notice lookup (requires /api/ted proxy)
  * @property {boolean} itbValidation - ITB XML validation (requires /api/itb proxy)
  * @property {boolean} resume - Home page "Continue" card that resumes the saved session (OFF by default)
+ * @property {boolean} draft - "Save draft" button that downloads a JSON draft (OFF by default)
  */
 
 /** @type {FeatureFlags} */
@@ -32,6 +33,7 @@ const defaults = {
   tedLookup: true,
   itbValidation: true,
   resume: false,
+  draft: false,
 };
 
 /** Server-dependent features all OFF (pure static / serverless deployment). */
@@ -39,6 +41,7 @@ const serverlessFlags = {
   tedLookup: false,
   itbValidation: false,
   resume: false,
+  draft: false,
 };
 
 /**
@@ -73,16 +76,21 @@ function resolveServerFlags() {
   return { ...defaults };
 }
 
+/** Independent flags that are OFF by default and switched on per page load. */
+const OPT_IN_FLAGS = ['resume', 'draft'];
+
 /**
- * Resolve all flags: the server-dependent ones, then the independent `resume`
- * flag (?resume / ?resume=true|1 on, ?resume=false off, default off).
+ * Resolve all flags: the server-dependent ones, then the opt-in flags
+ * (?resume, ?draft: on with no value, =true or =1; off with =false; default off).
  */
 function resolveFeatures() {
   const flags = resolveServerFlags();
   const params = new URLSearchParams(window.location.search);
-  if (params.has('resume')) {
-    const val = params.get('resume');
-    flags.resume = val === null || val === '' || val === 'true' || val === '1';
+  for (const name of OPT_IN_FLAGS) {
+    if (params.has(name)) {
+      const val = params.get(name);
+      flags[name] = val === null || val === '' || val === 'true' || val === '1';
+    }
   }
   return flags;
 }

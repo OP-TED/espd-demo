@@ -34,9 +34,10 @@ const EO_ROLES = new Set(['sole-tenderer', 'group-lead', 'group-mem', 'oeron', '
  *
  * NOTE: the UI presents a single "Buyer", so both buyer role ids enter the
  * wizard as the default buyer role — pass 'contracting-authority' for buyers.
+ * `query` is an optional URL query string, e.g. '?draft' to switch on a feature flag.
  */
-export async function startWizardAs(page, roleId) {
-  await page.goto('/');
+export async function startWizardAs(page, roleId, query = '') {
+  await page.goto('/' + query);
   await expect(page.locator('#landing-page')).toBeVisible();
 
   if (EO_ROLES.has(roleId)) {

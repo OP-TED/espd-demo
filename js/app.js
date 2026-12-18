@@ -420,7 +420,7 @@ function updateStepNav() {
   if (isLastStep) {
     btnNext.hidden = true;
     btnDownload.hidden = false;
-    btnDraft.hidden = false;
+    btnDraft.hidden = !features.draft; // behind the `draft` feature flag (off by default)
     // Phase 6A: the Validate button now runs CLIENT-SIDE JSON-Schema validation
     // (precompiled standalone validators, no server), so it is shown on the last
     // step regardless of serverless mode. (The old server-dependent ITB UBL-XML

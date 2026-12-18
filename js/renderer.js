@@ -110,6 +110,14 @@ function isDeclared(member) {
   return getInclusionState(tag, member.code) === true;
 }
 
+/** Legend explaining the red * on required fields. */
+function requiredLegend() {
+  const p = document.createElement('p');
+  p.className = 'espd-required-legend';
+  p.innerHTML = `<abbr title="Required">*</abbr> ${escapeHtml(t('ui.requiredLegend', 'Required field'))}`;
+  return p;
+}
+
 function partHeader(part, partKey) {
   const header = document.createElement('div');
   header.className = 'espd-part-header';
@@ -118,7 +126,8 @@ function partHeader(part, partKey) {
   h2.textContent = `Part ${partKey}: ${t(part.titleKey, '')}`;
   const p = document.createElement('p');
   p.textContent = t(part.descriptionKey, '');
-  header.append(h2, p);
+  // Legend for the red * on required fields, under the part description.
+  header.append(h2, p, requiredLegend());
   return header;
 }
 

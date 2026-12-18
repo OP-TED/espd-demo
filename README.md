@@ -54,10 +54,7 @@ Saxon-HE jar and the compiled XSLT rules). When either is missing the validation
 step skips gracefully (the roundtrip still runs). See
 [`model/compiler/schematron-validate.mjs`](./model/compiler/schematron-validate.mjs).
 
-> ⚠️ **TODO (tech debt):** the sibling repo is resolved by a hard-coded relative
-> path (`../../../espd-validation-schematron`), which is fragile across clones,
-> CI, and alternate layouts. Review a less brittle approach (e.g. an
-> `ESPD_SCHEMATRON_ROOT` env override, a git submodule, or vendoring the jar).
+> ⚠️ **Tech debt:** the sibling repo path is hard-coded; see [TODOS.md](./TODOS.md).
 
 ## Updating the model
 
@@ -222,45 +219,6 @@ authored.
 - High contrast via Pico CSS design tokens
 - Focus management on step navigation
 
-## Future Work
+## Todos
 
-- repeating group instances (cardinality 1..n)
-- data binding
-- validation 
-- eCertis API integration (placeholder in `js/ecertis.js`)
-- additional languages? (add folders under `i18n/i18n/{lang}/`)
-
-### TODO: CI test gate
-
-Add the unit tests (`npm test`) and e2e tests (`npm run test:e2e`) as a gating
-job in `.github/workflows/deploy.yml` (or a separate CI workflow) that must pass
-before the Pages `deploy` job runs.
-
-### Exclusion-ground mandatoriness: now upstream, still to be reviewed
-
-*Status: the encoding has moved upstream. The per-role dispositions now live in the
-enrichment roles registry (`espd-conceptual-model/enrichment/registries/roles.json`) and
-are published in `ESPD-EDM/model/registries/roles.json`; this app vendors them. What is
-left is to confirm the dispositions with ESPD governance: currently every category is
-`mandatory` for both buyer types, although the text below says Article 80(1) of Directive
-2014/25/EU makes some conditional for utilities. The original description follows.*
-
-`model/generated/ui/roles.json` encodes, per buyer role, which Part III
-exclusion-ground categories are mandatory vs. optional
-(`formBehavior.exclusionGroundRules`). This reflects real legal distinctions —
-e.g. under Article 57(1)/(2) of Directive 2014/24/EU, criminal-conviction and
-tax/social-security-payment exclusion grounds are mandatory for a buyer under
-the classic procurement directive, while Article 80(1) of Directive 2014/25/EU
-makes this conditional for a buyer under the utilities directive.
-
-This is currently reference-implementation-only logic, disconnected from the
-authoritative ESPD-EDM data model (`espd-tools/EAtoJSON/outputs/espd-edm.json`
-and its downstream consumers), which has no concept of roles or
-mandatory/optional criteria at all — it's a flat, role-agnostic list of
-criteria. As a result this rule lives only in this app and had already
-silently regressed once (CA's `criminal`/`payment` were accidentally flattened
-to `optional` in a prior commit unrelated to this logic).
-
-The encoding of role-based mandatoriness should be moved upstream into
-ESPD-EDM itself, so it's defined once, authoritatively, and shared by all
-implementations rather than reinvented (and potentially drifting) in each.
+Open work is tracked in [TODOS.md](./TODOS.md).

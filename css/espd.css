@@ -1453,6 +1453,11 @@ fieldset[role="radiogroup"]:has(.espd-role-radio) {
   outline: none;
 }
 
+.espd-part-header .espd-required-legend {
+  font-size: var(--gs-base-font-size-s, 0.875rem);
+  margin-top: var(--gs-base-spacing-s);
+}
+
 .espd-part-header p {
   margin: 0;
 }

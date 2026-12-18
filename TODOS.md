@@ -104,10 +104,13 @@ implementations rather than reinvented (and potentially drifting) in each.
 
 Items from the demo review notes, kept in the original wording.
 
+### Features
+
+- [ ] no human readable version of what you create: render the ESPD Request or Response as a readable document (like the PDF of an eForms notice)
+
 ### General and usability
 
 - [x] `*` mandatory fields legend (shown under each part description)
-- [ ] no human readable version of what you create (similar to notice pdf)
 - [ ] number values sometimes default to -1
 - [ ] national criteria, comment in RED
 - [ ] date picker has not the best usability for picking date from the past
@@ -117,7 +120,7 @@ Items from the demo review notes, kept in the original wording.
   - [ ] confirm the pinned list with the eNotices2 order
   - [ ] reduce the currency list to the eForms SDK set (154 codes; the demo has 290, including withdrawn currencies)
 
-- [ ] feature flag for Resume, switch it off by default?
+- [x] feature flag for Resume, switch it off by default? (`resume` flag, off by default, `?resume` switches it on)
 
 ### XML import and reuse
 

@@ -137,6 +137,12 @@ Flags are resolved in this priority order:
 To preview serverless mode locally, append `?serverless` to the URL, e.g.
 http://localhost:3000/?serverless.
 
+A third flag, **resume**, is independent of serverless mode and **off by default**.
+It controls the "Continue" card on the home page that reopens the session saved in
+localStorage. Append `?resume` (or `?resume=true`) to the URL to switch it on for
+that page load, e.g. http://localhost:3000/?resume. `?resume=false` forces it off.
+With the flag off, the saved session is kept but not offered on the home page.
+
 ## Project Structure
 
 ```

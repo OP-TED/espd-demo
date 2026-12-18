@@ -9,7 +9,11 @@
  *   1. URL search parameter ?serverless (or ?serverless=true) — per-request override
  *   2. Build-time global window.__ESPD_SERVERLESS__ — set by the deployment
  *      (see js/runtime-config.js, overwritten by the `build:pages` script)
- *   3. Falls back to a hardcoded default (all features ON)
+ *   3. Falls back to a hardcoded default (all server-dependent features ON)
+ *
+ * The `resume` flag is independent of serverless mode. It is OFF by default and
+ * is switched on per page load with ?resume (or ?resume=true|1); ?resume=false
+ * forces it off.
  *
  * Usage:
  *   import { features } from './features.js';
@@ -20,18 +24,21 @@
  * @typedef {object} FeatureFlags
  * @property {boolean} tedLookup  - TED notice lookup (requires /api/ted proxy)
  * @property {boolean} itbValidation - ITB XML validation (requires /api/itb proxy)
+ * @property {boolean} resume - Home page "Continue" card that resumes the saved session (OFF by default)
  */
 
 /** @type {FeatureFlags} */
 const defaults = {
   tedLookup: true,
   itbValidation: true,
+  resume: false,
 };
 
 /** Server-dependent features all OFF (pure static / serverless deployment). */
 const serverlessFlags = {
   tedLookup: false,
   itbValidation: false,
+  resume: false,
 };
 
 /**
@@ -44,7 +51,7 @@ const serverlessFlags = {
  *   3. Otherwise the defaults apply (all features ON, for local dev with
  *      the proxying dev-server).
  */
-function resolveFeatures() {
+function resolveServerFlags() {
   const params = new URLSearchParams(window.location.search);
 
   if (params.has('serverless')) {
@@ -64,6 +71,20 @@ function resolveFeatures() {
   }
 
   return { ...defaults };
+}
+
+/**
+ * Resolve all flags: the server-dependent ones, then the independent `resume`
+ * flag (?resume / ?resume=true|1 on, ?resume=false off, default off).
+ */
+function resolveFeatures() {
+  const flags = resolveServerFlags();
+  const params = new URLSearchParams(window.location.search);
+  if (params.has('resume')) {
+    const val = params.get('resume');
+    flags.resume = val === null || val === '' || val === 'true' || val === '1';
+  }
+  return flags;
 }
 
 /** Resolved feature flags for this page load (immutable). */

@@ -12,6 +12,7 @@ import { loadLanguage, t } from './i18n.js';
 import { loadModel, getPart, getPartsForRole, getRoles, getRoleById } from './model.js';
 import { initState, getState, setRole, setCurrentStep, getCurrentStep, getRole, resetState, getAnswers, getAnswer, setAnswer, hasAnswers, hasSession } from './state.js';
 import { renderPart } from './renderer.js';
+import { features } from './features.js';
 import { loadCodelists } from './codelists.js';
 import { downloadDocument, downloadDraft } from './xml-export.js';
 import { importDocumentFile } from './xml-import.js';
@@ -61,6 +62,9 @@ function showHomePage() {
   // Get current session state and role data
   const state = getState();
   const roleData = state.role ? getRoleById(state.role) : null;
+  // Resume is behind a feature flag (off by default). Without a session passed to
+  // the home page it shows no Continue card; the saved session stays untouched.
+  const resumeSession = features.resume;
 
   const roles = getRoles();
   const defaultBuyerRole = roles?.buyerTypes?.[0]?.id || 'contracting-authority';
@@ -69,8 +73,8 @@ function showHomePage() {
   // Operator: import (a buyer's Request or own response) / create a response.
   renderHomePage({
     container: landingPage,
-    session: state,
-    roleData,
+    session: resumeSession ? state : null,
+    roleData: resumeSession ? roleData : null,
     onContinue: () => showWizard(state.role),
 
     // Buyer — create a new blank ESPD Request.

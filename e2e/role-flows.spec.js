@@ -9,10 +9,12 @@
 import { test, expect } from '@playwright/test';
 import { startWizardAs, visibleStepKeys } from './helpers.js';
 
-// Golden: visibleParts per role (mirrors espd-edm/roles.json formBehavior).
+// Golden: visibleParts per role (mirrors model/generated/ui/roles.json formBehavior).
+// Buyers do not see Part V: it has no buyer requirement and the EO answers it
+// (see model/model-sources/registries/role-ui.json).
 const VISIBLE_PARTS = {
-  'contracting-authority': ['I', 'III', 'IV', 'V', 'VI'],
-  'contracting-entity': ['I', 'III', 'IV', 'V', 'VI'],
+  'contracting-authority': ['I', 'III', 'IV', 'VI'],
+  'contracting-entity': ['I', 'III', 'IV', 'VI'],
   'sole-tenderer': ['I', 'II', 'III', 'IV', 'V', 'VI'],
   'group-lead': ['I', 'II', 'III', 'IV', 'V', 'VI'],
   'group-mem': ['I', 'II', 'III', 'IV', 'VI'],

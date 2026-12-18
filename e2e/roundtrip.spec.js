@@ -107,6 +107,13 @@ test.describe('Full buyer → EO roundtrip', () => {
     await expect(c25).toBeVisible();
     if (!(await c25.isChecked())) await c25.check();
     await expect(c25).toBeChecked();
+    // Set the buyer's requirement for C25 (the occupation the EO must be
+    // registered in). The EO sees it read-only only when the buyer set a value.
+    await selectField(
+      page,
+      'partIV.selectionCriteria.slc-suit-reg-prof.requirement.occupation',
+      '2149.14', // quantity surveyor
+    );
 
     // Last part → download the official UBL Request.
     await goToPart(page, 'VI');

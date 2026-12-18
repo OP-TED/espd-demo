@@ -47,6 +47,24 @@ HTTPS_PROXY=http://your-proxy:port npm run dev
   roundtrip (`e2e/roundtrip.spec.js`) that downloads the ESPD Request/Response
   XML and validates each against the official ESPD Schematron.
 
+### E2E snapshot tests
+
+`e2e/render-goldens.spec.js` snapshots the rendered form DOM for each role and
+part. The baselines are committed in `e2e/render-goldens.spec.js-snapshots/` and
+are Chromium-on-Linux only (`*-chromium-linux.html`). Install the browser once
+with `npx playwright install chromium`.
+
+```bash
+npm run test:e2e                                      # run all e2e tests, diff against the snapshots
+npm run test:e2e -- e2e/render-goldens.spec.js        # snapshot tests only
+npm run test:e2e -- --update-snapshots                # regenerate the snapshots
+```
+
+After a model sync or a renderer change, regenerate the snapshots, inspect the
+`git diff` of `e2e/render-goldens.spec.js-snapshots/` to confirm every change is
+intended, and commit the updated files. A failing run writes the actual output
+to `test-results/**/*-actual.html` for comparison.
+
 The e2e Schematron check has two **optional external dependencies**: `java` on
 `PATH`, and the [`espd-validation-schematron`](https://github.com/OP-TED/espd-validation-schematron)
 repo checked out **as a sibling folder next to this one** (it ships the

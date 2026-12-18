@@ -4,9 +4,8 @@
  * REFERENCE the rebuilt renderer is diffed against in Phase 7 — if the rebuild
  * produces the same user-facing structure, these stay green.
  *
- * First run (locally/CI) WRITES the goldens; commit them. Thereafter they assert
- * no drift. Cannot run in the dev sandbox (Chromium won't launch).
- * Run: `npm run test:e2e`  (first time add `--update-snapshots`).
+ * Compare:  `npm run test:e2e -- e2e/render-goldens.spec.js`
+ * Update:   `npm run test:e2e -- --update-snapshots` (review the git diff, then commit).
  */
 import { test, expect } from '@playwright/test';
 import { startWizardAs, goToPart, visibleStepKeys } from './helpers.js';
@@ -26,7 +25,8 @@ async function snapshotForm(page) {
 
 // One golden per (role × part) across the full matrix.
 const MATRIX = {
-  'contracting-authority': ['I', 'III', 'IV', 'V', 'VI'],
+  // Buyers do not see Part V (see model/model-sources/registries/role-ui.json).
+  'contracting-authority': ['I', 'III', 'IV', 'VI'],
   'sole-tenderer': ['I', 'II', 'III', 'IV', 'V', 'VI'],
   'group-mem': ['I', 'II', 'III', 'IV', 'VI'],
   'oeron': ['I', 'II', 'III', 'VI'],

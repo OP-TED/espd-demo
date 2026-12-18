@@ -19,8 +19,9 @@ test.describe('Contracting Authority — full ESPD Request flow', () => {
   test('fills Part I, walks all visible parts, downloads the instance document', async ({ page }) => {
     await startWizardAs(page, 'contracting-authority');
 
-    // The CA sees parts I, III, IV, V, VI (not II) — the role's visibleParts.
-    expect(await visibleStepKeys(page)).toEqual(['I', 'III', 'IV', 'V', 'VI']);
+    // The CA sees parts I, III, IV, VI (not II, and not V, which the EO answers)
+    // — the role's visibleParts.
+    expect(await visibleStepKeys(page)).toEqual(['I', 'III', 'IV', 'VI']);
 
     // ── Part I ─────────────────────────────────────────────
     await expect(page.locator('#form-content h2')).toContainText('Part I');
@@ -49,9 +50,6 @@ test.describe('Contracting Authority — full ESPD Request flow', () => {
     await next(page);
     await expect(page.locator('#form-content h2')).toContainText('Part IV');
     await expect(page.locator('#criterion-C25')).toBeVisible();
-
-    await next(page);
-    await expect(page.locator('#form-content h2')).toContainText('Part V');
 
     await next(page);
     await expect(page.locator('#form-content h2')).toContainText('Part VI');

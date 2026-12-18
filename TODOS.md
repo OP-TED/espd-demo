@@ -113,12 +113,11 @@ Items from the demo review notes, kept in the original wording.
 - [ ] date picker has not the best usability for picking date from the past
 - [ ] "CA1" caption optional! don't show optional in demo?
 - [ ] validation not working!! selection criteria
+- [x] currency: eNotices 2, order and Euro default (EUR preselected, common currencies pinned on top)
+  - [ ] confirm the pinned list with the eNotices2 order
+  - [ ] reduce the currency list to the eForms SDK set (154 codes; the demo has 290, including withdrawn currencies)
 
 - [ ] feature flag for Resume, switch it off by default?
-
-### Currency
-
-- [ ] currency: eNotices 2, order and Euro default
 
 ### XML import and reuse
 

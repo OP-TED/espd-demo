@@ -39,6 +39,20 @@ const UNSHIPPED = {
   ],
 };
 
+// Codes shown first in a picker, in this order, ahead of the full list (which
+// stays alphabetical by code). Keyed by canonical codelist name.
+// currency: the euro, then the EU member states' currencies outside the euro
+// area, then other European currencies and USD. All are in the eForms SDK list.
+const PINNED = {
+  currency: ['EUR', 'CZK', 'DKK', 'HUF', 'PLN', 'RON', 'SEK', 'CHF', 'GBP', 'ISK', 'NOK', 'USD'],
+};
+
+// Code preselected when the user has not chosen one. The ESPD-EDM technical
+// documentation sets 'EUR' as the default for the currency attribute.
+const DEFAULTS = {
+  currency: 'EUR',
+};
+
 // code -> [{ code, labelKey }], populated lazily by loadCodelists().
 const lists = new Map();
 let loaded = false;
@@ -95,6 +109,16 @@ export function getCodelist(name) {
     return [];
   }
   return codes.map(({ code, labelKey }) => ({ code, name: t(labelKey, code) }));
+}
+
+/** Codes to show first for a codelist (in order), or [] when none are pinned. */
+export function getPinnedCodes(name) {
+  return PINNED[canonical(name)] ?? [];
+}
+
+/** Code preselected by default for a codelist, or undefined when there is none. */
+export function getDefaultCode(name) {
+  return DEFAULTS[canonical(name)];
 }
 
 /** Whether a codelist name resolves to a known (loaded) list. */

@@ -12,7 +12,7 @@
 
 import { t } from './i18n.js';
 import { getAnswer, setAnswer, getInclusionState, setInclusionState, initInclusionStates, hasInclusions } from './state.js';
-import { getCodelist } from './codelists.js';
+import { getCodelist, getPinnedCodes, getDefaultCode } from './codelists.js';
 import { applyConditionalLogic } from './conditional.js';
 import { lookupNotice, extractNoticeNumberFromUrl } from './ted-lookup.js';
 import { getRoleById, isCriterionMandatory, isPartEditable } from './model.js';
@@ -318,6 +318,19 @@ function renderAmountField(valueField, currencyField) {
   const currencyCtl = codeControl(currencyField, currencyLabel, currencyField.required === true);
   currencyCtl.classList.add('espd-amount__currency');
   row.appendChild(currencyCtl);
+
+  // The select shows the default currency (EUR) without storing it, so merely
+  // opening a part does not create answers. Store what is shown as soon as an
+  // amount is entered, so the exported XML carries the currency of that amount.
+  const amountInput = valueCtl.querySelector('input');
+  const currencySelect = currencyCtl.querySelector('select');
+  if (amountInput && currencySelect) {
+    amountInput.addEventListener('input', () => {
+      if (getAnswer(currencyField.dataPath) === undefined && currencySelect.value) {
+        setAnswer(currencyField.dataPath, currencySelect.value);
+      }
+    });
+  }
 
   wrap.appendChild(row);
   return wrap;
@@ -677,12 +690,37 @@ function codeControl(field, label, required) {
   const options = Array.isArray(field.options)
     ? field.options.map((o) => ({ code: o.code, name: t(o.labelKey, o.code) }))
     : getCodelist(field.codelist);
-  for (const opt of options) {
+  // A codelist can pin frequently used codes on top (e.g. EUR for currencies)
+  // and preselect a default when the user has not chosen yet. An explicit
+  // "— Select —" choice is stored as '' and is kept, not replaced by the default.
+  const inline = Array.isArray(field.options);
+  const pinnedCodes = inline ? [] : getPinnedCodes(field.codelist);
+  const selected = value === undefined && !inline ? getDefaultCode(field.codelist) : value;
+
+  const optionEl = (opt) => {
     const o = document.createElement('option');
     o.value = opt.code;
     o.textContent = opt.name;
-    if (value === opt.code) o.selected = true;
-    select.appendChild(o);
+    if (selected === opt.code) o.selected = true;
+    return o;
+  };
+
+  if (pinnedCodes.length) {
+    const byCode = new Map(options.map((opt) => [opt.code, opt]));
+    const pinned = pinnedCodes.filter((c) => byCode.has(c)).map((c) => byCode.get(c));
+    const rest = options.filter((opt) => !pinnedCodes.includes(opt.code));
+    const group = (labelKey, fallback, items) => {
+      const g = document.createElement('optgroup');
+      g.label = t(labelKey, fallback);
+      for (const opt of items) g.appendChild(optionEl(opt));
+      return g;
+    };
+    select.append(
+      group('ui.pinnedOptions', 'Frequently used', pinned),
+      group('ui.allOptions', 'All', rest),
+    );
+  } else {
+    for (const opt of options) select.appendChild(optionEl(opt));
   }
   select.addEventListener('change', () => {
     setAnswer(field.dataPath, select.value);

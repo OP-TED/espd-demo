@@ -70,6 +70,8 @@
   "ui.minimumAmount": "Minimum amount",
   "ui.currency": "Currency",
   "ui.requiredLegend": "Required field",
+  "ui.pinnedOptions": "Frequently used",
+  "ui.allOptions": "All",
   "part.short.I": "Procedure",
   "part.short.II": "Economic operator",
   "part.short.III": "Exclusion grounds",
